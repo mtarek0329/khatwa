@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Career Platform</title>
+  <link rel="stylesheet" href="../styles/styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="admin_dashboard.html">Dashboard</a></li>
+      <li><a href="#" id="logout-link">Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>Admin Dashboard</h2>
+    
+    <section>
+      <h3>All Users</h3>
+      <button id="fetch-users-btn">Fetch All Users</button>
+      <div id="all-users"></div>
+    </section>
+
+    <section>
+      <h3>Activity Logs</h3>
+      <button id="fetch-logs-btn">Fetch Admin Logs</button>
+      <div id="admin-logs"></div>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 Career Platform</p>
+  </footer>
+
+  <script src="../scripts/admin_dashboard.js"></script>
+  <script src="../scripts/script.js"></script>
+</body>
+</html>

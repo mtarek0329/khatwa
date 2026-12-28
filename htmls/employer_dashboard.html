@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">Hey, Cortana. 
+  <title>Employer Dashboard - Career Platform</title>
+  <link rel="stylesheet" href="../styles/styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="employer_dashboard.html">Dashboard</a></li>
+      <li><a href="#" id="logout-link">Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>Employer Dashboard</h2>
+
+    <!-- Section: Create a new job listing -->
+    <section>
+      <h3>Post a New Job Listing</h3>
+      <form id="create-listing-form">
+        <input type="text" id="title" placeholder="Job Title" required />
+        <input type="text" id="description" placeholder="Description" required />
+        <input type="text" id="category" placeholder="Category" />
+        <input type="text" id="location" placeholder="Location" />
+        <input type="number" step="0.01" id="salary" placeholder="Salary" />
+        <button type="submit">Create Listing</button>
+      </form>
+    </section>
+
+    <!-- Section: View and manage existing listings -->
+    <section>
+      <h3>Your Posted Listings</h3>
+      <div id="employer-listings"></div>
+    </section>
+
+    <!-- Section: View applications for your jobs -->
+    <section>
+      <h3>Applications for Your Jobs</h3>
+      <div id="employer-applications"></div>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 Career Platform</p>
+  </footer>
+
+  <!-- Employer-specific script -->
+  <script src="../scripts/employer_dashboard.js"></script>
+  <!-- Shared script (login, register, jobSeeker, etc.) -->
+  <script src="../scripts/script.js"></script>
+</body>
+</html>
