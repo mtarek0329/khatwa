@@ -1,6 +1,9 @@
 const db = require('../config/db'); // Database connection
 const bcrypt = require('bcryptjs');
 
+// Columns that are safe to return from the API (no password hash)
+const PUBLIC_COLUMNS = 'id, name, email, role, status, created_at';
+
 // Create a new user
 const createUser = async (name, email, password, role) => {
   const hashedPassword = await bcrypt.hash(password, 10);
@@ -11,7 +14,7 @@ const createUser = async (name, email, password, role) => {
   return rows.insertId; // Return the new user's ID
 };
 
-// Find a user by email
+// Find a user by email (includes the password hash, needed for login)
 const findUserByEmail = async (email) => {
   const [rows] = await db.execute('SELECT * FROM users WHERE email = ?', [email]);
   return rows[0];
@@ -19,7 +22,7 @@ const findUserByEmail = async (email) => {
 
 // Find a user by ID
 const findUserById = async (id) => {
-  const [rows] = await db.execute('SELECT * FROM users WHERE id = ?', [id]);
+  const [rows] = await db.execute(`SELECT ${PUBLIC_COLUMNS} FROM users WHERE id = ?`, [id]);
   return rows[0];
 };
 
@@ -33,7 +36,7 @@ const updateUserProfile = async (id, name, email) => {
 };
 
 const getAllUsers = async () => {
-    const [rows] = await db.execute('SELECT * FROM users');
+    const [rows] = await db.execute(`SELECT ${PUBLIC_COLUMNS} FROM users`);
     return rows;  // Returns all users, including deleted ones.
 };
 

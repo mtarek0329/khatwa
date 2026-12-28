@@ -2,9 +2,15 @@ const User = require('../models/userModel');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 
+// Admin accounts can't be created through registration
+const PUBLIC_ROLES = ['job_seeker', 'employer'];
+
 // Register a new user
 const registerUser = async (req, res) => {
   const { name, email, password, role } = req.body;
+  if (!PUBLIC_ROLES.includes(role)) {
+    return res.status(400).json({ error: 'Role must be job_seeker or employer' });
+  }
   try {
     const existingUser = await User.findUserByEmail(email);
     if (existingUser) return res.status(400).json({ error: 'Email already exists' });

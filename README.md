@@ -36,6 +36,6 @@ The API runs on `http://localhost:3000`. Open `htmls/index.html` in a browser fo
 | PUT | `/api/applications/:id/status` | Employer |
 | GET | `/api/admin/users`, `/api/admin/logs` | Admin |
 
-## Known limitations
+## Admin accounts
 
-- Registration accepts any role, including admin. Restrict this before any real deployment.
+- Registration only creates job seekers and employers. To create the first admin, register an account and then run `UPDATE users SET role = 'admin' WHERE email = 'you@example.com';` in MySQL.
