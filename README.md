@@ -1,6 +1,6 @@
-# Career Platform
+# Khatwa
 
-A job board where employers post listings, job seekers apply, and admins manage users. University team project.
+Khatwa means "step" in Arabic. It is a job board where employers post listings, job seekers apply, and admins manage users. University team project.
 
 **Stack:** Node.js, Express, MySQL, JWT, bcrypt, HTML/CSS/JavaScript
 
